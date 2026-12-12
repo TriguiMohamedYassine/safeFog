@@ -1,0 +1,7 @@
+.git
+.env
+frontend
+results
+**/__pycache__
+.pytest_cache
+*.zip

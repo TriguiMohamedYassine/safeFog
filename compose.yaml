@@ -1,0 +1,215 @@
+name: safefog
+x-app: &app
+  image: safefog/app:1.0
+  build: .
+  init: true
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "python", "-m", "safefog.health"]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+    start_period: 10s
+x-settings: &settings
+  SAMPLE_HZ: "${SAMPLE_HZ:-1}"
+  CONTEXT_WINDOW: "${CONTEXT_WINDOW:-10}"
+  CONTEXT_INTERVAL: "${CONTEXT_INTERVAL:-2}"
+  MIN_SAMPLES: "${MIN_SAMPLES:-4}"
+  MAX_GAP: "${MAX_GAP:-2.5}"
+  CONTEXT_MAX_AGE: "${CONTEXT_MAX_AGE:-5}"
+  CONTEXT_MAX_SKEW: "${CONTEXT_MAX_SKEW:-3}"
+  CONTEXT_MIN_OVERLAP: "${CONTEXT_MIN_OVERLAP:-2}"
+  MIN_QUALITY: "${MIN_QUALITY:-0.7}"
+  MIN_COMPLETENESS: "${MIN_COMPLETENESS:-0.6}"
+  FUSION_THRESHOLD: "${FUSION_THRESHOLD:-0.7}"
+  CONFIGURATION_VERSION: "${CONFIGURATION_VERSION:-safefog-1}"
+  MEDIAN_WINDOW: "${MEDIAN_WINDOW:-3}"
+  EMA_ALPHA: "${EMA_ALPHA:-0.4}"
+  LOCAL_PERSISTENCE: "${LOCAL_PERSISTENCE:-2}"
+  LOCAL_THERMAL_C: "${LOCAL_THERMAL_C:-42}"
+  LOCAL_DISTANCE_M: "${LOCAL_DISTANCE_M:-0.5}"
+  LOCAL_GAS: "${LOCAL_GAS:-0.82}"
+  LOCAL_SMOKE: "${LOCAL_SMOKE:-0.8}"
+  LOCAL_AMBIENT_C: "${LOCAL_AMBIENT_C:-45}"
+  LOCAL_IMPACT_MS2: "${LOCAL_IMPACT_MS2:-24}"
+  LOCAL_ROTATION_RAD_S: "${LOCAL_ROTATION_RAD_S:-3}"
+services:
+  fog1-mosquitto:
+    image: eclipse-mosquitto:2.0.22
+    init: true
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/opt/safefog/boot.sh"]
+    environment:
+      FOG: fog1
+      WORKER_SIM_PASSWORD: ${WORKER_SIM_PASSWORD:?Run scripts/safefog.sh init}
+      WORKER_PROC_PASSWORD: ${WORKER_PROC_PASSWORD:?Run scripts/safefog.sh init}
+      BRIDGE_PASSWORD: ${BRIDGE_PASSWORD:?Run scripts/safefog.sh init}
+      HEALTH1_PASSWORD: ${HEALTH1_PASSWORD:?Run scripts/safefog.sh init}
+    volumes:
+      - ./infrastructure/mosquitto:/opt/safefog:ro
+      - broker1:/mosquitto/data
+    networks:
+      fog1-network: {}
+      inter-fog-network:
+        aliases: [fog1-bridge]
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -u health1 -P \"$$HEALTH1_PASSWORD\" -t 'factory/status/fog1/broker' -m '{\"online\":true}' -q 1 -r"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  fog2-mosquitto:
+    image: eclipse-mosquitto:2.0.22
+    init: true
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/opt/safefog/boot.sh"]
+    environment:
+      FOG: fog2
+      ENV_SIM_PASSWORD: ${ENV_SIM_PASSWORD:?Run scripts/safefog.sh init}
+      ENV_PROC_PASSWORD: ${ENV_PROC_PASSWORD:?Run scripts/safefog.sh init}
+      FUSION_PASSWORD: ${FUSION_PASSWORD:?Run scripts/safefog.sh init}
+      DASH_PASSWORD: ${DASH_PASSWORD:?Run scripts/safefog.sh init}
+      BRIDGE_PASSWORD: ${BRIDGE_PASSWORD:?Run scripts/safefog.sh init}
+      HEALTH2_PASSWORD: ${HEALTH2_PASSWORD:?Run scripts/safefog.sh init}
+    volumes:
+      - ./infrastructure/mosquitto:/opt/safefog:ro
+      - broker2:/mosquitto/data
+    networks:
+      fog2-network: {}
+      inter-fog-network:
+        aliases: [fog2-bridge]
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -u health2 -P \"$$HEALTH2_PASSWORD\" -t 'factory/status/fog2/broker' -m '{\"online\":true}' -q 1 -r"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  worker-badge-simulator:
+    <<: *app
+    command: [worker-badge-simulator]
+    depends_on:
+      fog1-mosquitto:
+        condition: service_healthy
+    environment:
+      <<: *settings
+      FOG: fog1
+      ROLE: worker-badge-simulator
+      MQTT_HOST: fog1-mosquitto
+      MQTT_USER: worker_sim
+      MQTT_PASSWORD: ${WORKER_SIM_PASSWORD:?Run scripts/safefog.sh init}
+      SIM_ENTITIES: ${WORKERS:-W001:A1}
+    networks: [fog1-network]
+    volumes:
+      - scenario-control:/control:ro
+  worker-processor:
+    <<: *app
+    command: [worker-processor]
+    depends_on:
+      fog1-mosquitto:
+        condition: service_healthy
+    environment:
+      <<: *settings
+      FOG: fog1
+      ROLE: worker-processor
+      MQTT_HOST: fog1-mosquitto
+      MQTT_USER: worker_proc
+      MQTT_PASSWORD: ${WORKER_PROC_PASSWORD:?Run scripts/safefog.sh init}
+    networks: [fog1-network]
+    volumes:
+      - worker-db:/data
+      - scenario-control:/control:ro
+  environment-simulator:
+    <<: *app
+    command: [environment-simulator]
+    depends_on:
+      fog2-mosquitto:
+        condition: service_healthy
+    environment:
+      <<: *settings
+      FOG: fog2
+      ROLE: environment-simulator
+      MQTT_HOST: fog2-mosquitto
+      MQTT_USER: env_sim
+      MQTT_PASSWORD: ${ENV_SIM_PASSWORD:?Run scripts/safefog.sh init}
+      SIM_ENTITIES: ${STATIONS:-Z001:A1}
+    networks: [fog2-network]
+    volumes:
+      - scenario-control:/control:ro
+  environment-processor:
+    <<: *app
+    command: [environment-processor]
+    depends_on:
+      fog2-mosquitto:
+        condition: service_healthy
+    environment:
+      <<: *settings
+      FOG: fog2
+      ROLE: environment-processor
+      MQTT_HOST: fog2-mosquitto
+      MQTT_USER: env_proc
+      MQTT_PASSWORD: ${ENV_PROC_PASSWORD:?Run scripts/safefog.sh init}
+    networks: [fog2-network]
+    volumes:
+      - environment-db:/data
+      - scenario-control:/control:ro
+  collaborative-engine:
+    <<: *app
+    command: [collaborative-engine]
+    depends_on:
+      fog2-mosquitto:
+        condition: service_healthy
+    environment:
+      <<: *settings
+      FOG: fog2
+      ROLE: collaborative-engine
+      MQTT_HOST: fog2-mosquitto
+      MQTT_USER: fusion
+      MQTT_PASSWORD: ${FUSION_PASSWORD:?Run scripts/safefog.sh init}
+    networks: [fog2-network]
+    volumes:
+      - collaborative-db:/data
+  dashboard-backend:
+    <<: *app
+    command: [dashboard-backend]
+    depends_on:
+      fog2-mosquitto:
+        condition: service_healthy
+    environment:
+      <<: *settings
+      FOG: fog2
+      ROLE: dashboard-backend
+      MQTT_HOST: fog2-mosquitto
+      MQTT_USER: dash
+      MQTT_PASSWORD: ${DASH_PASSWORD:?Run scripts/safefog.sh init}
+      CONTROL_TOKEN: ${CONTROL_TOKEN:?Run scripts/safefog.sh init}
+    networks: [fog2-network]
+    volumes:
+      - dashboard-db:/data
+      - scenario-control:/control
+  dashboard-frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      dashboard-backend:
+        condition: service_healthy
+    networks: [fog2-network]
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+networks:
+  fog1-network:
+    internal: true
+  fog2-network: {}
+  inter-fog-network:
+    internal: true
+volumes:
+  broker1: {}
+  broker2: {}
+  worker-db: {}
+  environment-db: {}
+  collaborative-db: {}
+  dashboard-db: {}
+  scenario-control: {}
+

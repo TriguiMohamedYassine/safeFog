@@ -1,0 +1,46 @@
+# Static-IP demo. Use the fog1 and fog2 profiles in separate Compose projects.
+services:
+  fog1-mosquitto:
+    profiles: [fog1]
+    environment:
+      FOG_BRIDGE_ADDRESS: ${FOG2_IP:-10.77.42.12}:1883
+      FOG_BRIDGE_BIND_ADDRESS: ${FOG1_IP:-10.77.42.11}
+    networks:
+      inter-fog-network:
+        ipv4_address: ${FOG1_IP:-10.77.42.11}
+  worker-badge-simulator:
+    profiles: [fog1]
+  worker-processor:
+    profiles: [fog1]
+  fog2-mosquitto:
+    profiles: [fog2]
+    networks:
+      inter-fog-network:
+        ipv4_address: ${FOG2_IP:-10.77.42.12}
+  environment-simulator:
+    profiles: [fog2]
+  environment-processor:
+    profiles: [fog2]
+  collaborative-engine:
+    profiles: [fog2]
+  dashboard-backend:
+    profiles: [fog2]
+    environment:
+      FOG1_IP: ${FOG1_IP:-10.77.42.11}
+      FOG2_IP: ${FOG2_IP:-10.77.42.12}
+  dashboard-frontend:
+    profiles: [fog2]
+    ports: !override
+      - "127.0.0.1:${SAFEFOG_IP_DASHBOARD_PORT:-18082}:80"
+
+networks:
+  inter-fog-network: !override
+    external: true
+    name: ${SAFEFOG_IP_STACK:-safefog-ip}-transit
+
+volumes:
+  # This carries the synchronized simulator plan only. All broker and database
+  # volumes remain local to the Compose project for each node.
+  scenario-control:
+    external: true
+    name: ${SAFEFOG_IP_STACK:-safefog-ip}-scenario-control

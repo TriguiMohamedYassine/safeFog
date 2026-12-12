@@ -1,0 +1,15 @@
+{
+  "sub_threshold_combustion": "passed",
+  "warning_score": 0.8789119796015636,
+  "local_alarms_at_warning": [],
+  "bridge_loss_insufficient_data": "passed",
+  "independent_processing_during_bridge_loss": "passed",
+  "bridge_recovery_seconds": 0.563,
+  "dashboard_outage_and_queued_local_events": "passed",
+  "persistent_warning_restart": "passed",
+  "different_zone_rejection": "passed",
+  "dashboard_bundle": "passed",
+  "dashboard_websocket_warning": "passed",
+  "scenario_start_to_detection_seconds": 16.191,
+  "latest_contributing_sample_to_detection_ms": 204.139
+}

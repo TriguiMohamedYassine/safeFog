@@ -1,0 +1,36 @@
+user env_sim
+topic write factory/raw/fog2/environment/+
+topic write factory/status/fog2/environment-simulator
+
+user env_proc
+topic read factory/raw/fog2/environment/+
+topic write factory/context/fog2/environment/+
+topic write factory/events/fog2/+/+
+topic write factory/status/fog2/environment-processor
+
+user fusion
+topic read factory/context/+/+/+
+topic read factory/events/+/+/+
+topic write factory/alerts/collaborative/+/+
+topic write factory/status/fog2/collaborative-engine
+topic write factory/status/fog2/assessment
+
+user dash
+topic read factory/context/+/+/+
+topic read factory/events/+/+/+
+topic read factory/alerts/collaborative/+/+
+topic read factory/status/fog2/+
+topic read $SYS/broker/connection/safefog-fog1/state
+topic write factory/status/fog2/dashboard-backend
+
+user health2
+topic write factory/status/fog2/broker
+
+user bridge
+topic write factory/context/fog1/workers/+
+topic write factory/events/fog1/+/+
+topic read factory/context/fog2/environment/+
+topic read factory/events/fog2/+/+
+topic read factory/alerts/collaborative/+/+
+topic write $SYS/broker/connection/safefog-fog1/state
+

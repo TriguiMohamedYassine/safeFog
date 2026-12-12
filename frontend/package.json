@@ -1,0 +1,15 @@
+{
+  "name": "safefog-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "tsc --noEmit && vite build"},
+  "dependencies": {
+    "react": "18.3.1", "react-dom": "18.3.1", "recharts": "2.15.4"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.20", "@types/react-dom": "18.3.6",
+    "@types/node": "22.15.3", "vite": "6.4.1", "typescript": "5.8.3",
+    "tailwindcss": "3.4.17", "postcss": "8.5.6", "autoprefixer": "10.4.21"
+  }
+}

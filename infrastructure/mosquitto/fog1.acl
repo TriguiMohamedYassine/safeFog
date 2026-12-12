@@ -1,0 +1,21 @@
+user worker_sim
+topic write factory/raw/fog1/workers/+
+topic write factory/status/fog1/worker-badge-simulator
+
+user worker_proc
+topic read factory/raw/fog1/workers/+
+topic write factory/context/fog1/workers/+
+topic write factory/events/fog1/+/+
+topic write factory/status/fog1/worker-processor
+
+user health1
+topic write factory/status/fog1/broker
+
+user bridge
+topic read factory/context/fog1/workers/+
+topic read factory/events/fog1/+/+
+topic write factory/context/fog2/environment/+
+topic write factory/events/fog2/+/+
+topic write factory/alerts/collaborative/+/+
+topic write $SYS/broker/connection/safefog-fog1/state
+
