@@ -1,0 +1,477 @@
+{
+  "ProximitySensor": {
+    "properties": {
+      "distance_mm": {
+        "minimum": 0,
+        "title": "Distance Mm",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "distance_mm"
+    ],
+    "title": "ProximitySensor",
+    "type": "object"
+  },
+  "RFIDSensor": {
+    "properties": {
+      "tag_id": {
+        "minLength": 1,
+        "title": "Tag Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "tag_id"
+    ],
+    "title": "RFIDSensor",
+    "type": "object"
+  },
+  "SafetyEvent": {
+    "$defs": {
+      "IncidentStatus": {
+        "enum": [
+          "DETECTED",
+          "ONGOING",
+          "ESCALATED",
+          "RESOLVED"
+        ],
+        "title": "IncidentStatus",
+        "type": "string"
+      },
+      "Severity": {
+        "enum": [
+          "info",
+          "warning",
+          "critical"
+        ],
+        "title": "Severity",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "schema_version": {
+        "const": "1.1",
+        "default": "1.1",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "event_id": {
+        "format": "uuid",
+        "title": "Event Id",
+        "type": "string"
+      },
+      "incident_id": {
+        "format": "uuid",
+        "title": "Incident Id",
+        "type": "string"
+      },
+      "timestamp": {
+        "format": "date-time",
+        "title": "Timestamp",
+        "type": "string"
+      },
+      "incident_started_at": {
+        "format": "date-time",
+        "title": "Incident Started At",
+        "type": "string"
+      },
+      "source": {
+        "minLength": 1,
+        "title": "Source",
+        "type": "string"
+      },
+      "event_type": {
+        "minLength": 1,
+        "title": "Event Type",
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/$defs/IncidentStatus"
+      },
+      "severity": {
+        "$ref": "#/$defs/Severity"
+      },
+      "zone": {
+        "minLength": 1,
+        "title": "Zone",
+        "type": "string"
+      },
+      "worker_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Worker Id"
+      },
+      "station_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Station Id"
+      },
+      "duration_seconds": {
+        "minimum": 0,
+        "title": "Duration Seconds",
+        "type": "number"
+      },
+      "update_count": {
+        "default": 0,
+        "minimum": 0,
+        "title": "Update Count",
+        "type": "integer"
+      },
+      "escalated": {
+        "default": false,
+        "title": "Escalated",
+        "type": "boolean"
+      },
+      "acknowledged": {
+        "default": false,
+        "title": "Acknowledged",
+        "type": "boolean"
+      },
+      "description": {
+        "minLength": 1,
+        "title": "Description",
+        "type": "string"
+      },
+      "trigger_message_ids": {
+        "items": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "title": "Trigger Message Ids",
+        "type": "array"
+      },
+      "evidence": {
+        "additionalProperties": true,
+        "title": "Evidence",
+        "type": "object"
+      },
+      "simulated": {
+        "title": "Simulated",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "event_id",
+      "incident_id",
+      "timestamp",
+      "incident_started_at",
+      "source",
+      "event_type",
+      "status",
+      "severity",
+      "zone",
+      "duration_seconds",
+      "description",
+      "simulated"
+    ],
+    "title": "SafetyEvent",
+    "type": "object"
+  },
+  "ThermalSensor": {
+    "properties": {
+      "max_temperature": {
+        "title": "Max Temperature",
+        "type": "number"
+      },
+      "avg_temperature": {
+        "title": "Avg Temperature",
+        "type": "number"
+      }
+    },
+    "required": [
+      "max_temperature",
+      "avg_temperature"
+    ],
+    "title": "ThermalSensor",
+    "type": "object"
+  },
+  "Vector3": {
+    "properties": {
+      "x": {
+        "title": "X",
+        "type": "number"
+      },
+      "y": {
+        "title": "Y",
+        "type": "number"
+      },
+      "z": {
+        "title": "Z",
+        "type": "number"
+      }
+    },
+    "required": [
+      "x",
+      "y",
+      "z"
+    ],
+    "title": "Vector3",
+    "type": "object"
+  },
+  "WorkerMeasurement": {
+    "$defs": {
+      "ProximitySensor": {
+        "properties": {
+          "distance_mm": {
+            "minimum": 0,
+            "title": "Distance Mm",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "distance_mm"
+        ],
+        "title": "ProximitySensor",
+        "type": "object"
+      },
+      "RFIDSensor": {
+        "properties": {
+          "tag_id": {
+            "minLength": 1,
+            "title": "Tag Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tag_id"
+        ],
+        "title": "RFIDSensor",
+        "type": "object"
+      },
+      "ThermalSensor": {
+        "properties": {
+          "max_temperature": {
+            "title": "Max Temperature",
+            "type": "number"
+          },
+          "avg_temperature": {
+            "title": "Avg Temperature",
+            "type": "number"
+          }
+        },
+        "required": [
+          "max_temperature",
+          "avg_temperature"
+        ],
+        "title": "ThermalSensor",
+        "type": "object"
+      },
+      "Vector3": {
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          },
+          "z": {
+            "title": "Z",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z"
+        ],
+        "title": "Vector3",
+        "type": "object"
+      },
+      "WorkerSensors": {
+        "properties": {
+          "accelerometer": {
+            "$ref": "#/$defs/Vector3"
+          },
+          "gyroscope": {
+            "$ref": "#/$defs/Vector3"
+          },
+          "thermal": {
+            "$ref": "#/$defs/ThermalSensor"
+          },
+          "proximity": {
+            "$ref": "#/$defs/ProximitySensor"
+          },
+          "rfid": {
+            "$ref": "#/$defs/RFIDSensor"
+          }
+        },
+        "required": [
+          "accelerometer",
+          "gyroscope",
+          "thermal",
+          "proximity",
+          "rfid"
+        ],
+        "title": "WorkerSensors",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "schema_version": {
+        "const": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "message_id": {
+        "format": "uuid",
+        "title": "Message Id",
+        "type": "string"
+      },
+      "timestamp": {
+        "format": "date-time",
+        "title": "Timestamp",
+        "type": "string"
+      },
+      "source": {
+        "minLength": 1,
+        "title": "Source",
+        "type": "string"
+      },
+      "worker_id": {
+        "minLength": 1,
+        "title": "Worker Id",
+        "type": "string"
+      },
+      "zone": {
+        "minLength": 1,
+        "title": "Zone",
+        "type": "string"
+      },
+      "simulated": {
+        "title": "Simulated",
+        "type": "boolean"
+      },
+      "sensors": {
+        "$ref": "#/$defs/WorkerSensors"
+      }
+    },
+    "required": [
+      "schema_version",
+      "message_id",
+      "timestamp",
+      "source",
+      "worker_id",
+      "zone",
+      "simulated",
+      "sensors"
+    ],
+    "title": "WorkerMeasurement",
+    "type": "object"
+  },
+  "WorkerSensors": {
+    "$defs": {
+      "ProximitySensor": {
+        "properties": {
+          "distance_mm": {
+            "minimum": 0,
+            "title": "Distance Mm",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "distance_mm"
+        ],
+        "title": "ProximitySensor",
+        "type": "object"
+      },
+      "RFIDSensor": {
+        "properties": {
+          "tag_id": {
+            "minLength": 1,
+            "title": "Tag Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tag_id"
+        ],
+        "title": "RFIDSensor",
+        "type": "object"
+      },
+      "ThermalSensor": {
+        "properties": {
+          "max_temperature": {
+            "title": "Max Temperature",
+            "type": "number"
+          },
+          "avg_temperature": {
+            "title": "Avg Temperature",
+            "type": "number"
+          }
+        },
+        "required": [
+          "max_temperature",
+          "avg_temperature"
+        ],
+        "title": "ThermalSensor",
+        "type": "object"
+      },
+      "Vector3": {
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          },
+          "z": {
+            "title": "Z",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z"
+        ],
+        "title": "Vector3",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "accelerometer": {
+        "$ref": "#/$defs/Vector3"
+      },
+      "gyroscope": {
+        "$ref": "#/$defs/Vector3"
+      },
+      "thermal": {
+        "$ref": "#/$defs/ThermalSensor"
+      },
+      "proximity": {
+        "$ref": "#/$defs/ProximitySensor"
+      },
+      "rfid": {
+        "$ref": "#/$defs/RFIDSensor"
+      }
+    },
+    "required": [
+      "accelerometer",
+      "gyroscope",
+      "thermal",
+      "proximity",
+      "rfid"
+    ],
+    "title": "WorkerSensors",
+    "type": "object"
+  }
+}

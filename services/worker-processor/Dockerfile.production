@@ -1,0 +1,32 @@
+
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+COPY --chmod=644 requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY --chmod=644 detector.py \
+     schemas.py \
+     incident_manager.py \
+     incident_store.py \
+     measurement_guard.py \
+     processing_engine.py \
+     mqtt_runtime.py \
+     outbox_publisher.py \
+     post_fall_monitor.py \
+     operator_service.py \
+     operator_server.py \
+     operator_audit.py \
+     operator_cli.py \
+     run_worker.py \
+     ./
+
+RUN chmod 755 /app \
+    && mkdir -p /app/data
+
+CMD ["python", "run_worker.py"]

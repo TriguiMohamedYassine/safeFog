@@ -1,0 +1,213 @@
+[
+    {
+        "Id": "6dd23341540be59ead317818bc8ec9c161800177086785bd1cb52ebe6c997373",
+        "Created": "2026-12-03T00:11:21.983580038Z",
+        "Path": "python",
+        "Args": [
+            "main.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 634,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-10T00:40:48.103796875Z",
+            "FinishedAt": "2026-12-10T00:40:40.815381441Z"
+        },
+        "Image": "sha256:dc7ecdf4d03f29f288a3310c69533d202a21c00dd835d0fb3945ed543d1edad8",
+        "ResolvConfPath": "/var/lib/docker/containers/6dd23341540be59ead317818bc8ec9c161800177086785bd1cb52ebe6c997373/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/6dd23341540be59ead317818bc8ec9c161800177086785bd1cb52ebe6c997373/hostname",
+        "HostsPath": "/var/lib/docker/containers/6dd23341540be59ead317818bc8ec9c161800177086785bd1cb52ebe6c997373/hosts",
+        "LogPath": "",
+        "Name": "/worker-processor",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "fog1_fog1-network",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                27,
+                110
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "6dd23341540b",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "MQTT_HOST=fog1-mosquitto",
+                "MQTT_PORT=1883",
+                "MQTT_USERNAME=fog1_client",
+                "MQTT_PASSWORD=jallouli2003",
+                "FOG_NODE=fog1",
+                "FALL_ACCEL_THRESHOLD=20.0",
+                "FALL_GYRO_THRESHOLD=4.0",
+                "THERMAL_THRESHOLD=60.0",
+                "PROXIMITY_THRESHOLD=200",
+                "RECOVERY_SAMPLES=3",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "python",
+                "main.py"
+            ],
+            "Image": "safefog-worker-processor:1.0",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "desktop.docker.io/wsl-distro": "Ubuntu-22.04"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "23d2dd1fa563fa6505032b00084e0277e3d12873c752883acb5bb09ee8534ea8",
+            "SandboxKey": "/var/run/docker/netns/23d2dd1fa563",
+            "Ports": {},
+            "Networks": {
+                "fog1_fog1-network": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "e93fbd15cc4356380c56b1151aeebfb4d0fb3c74f5b84cd37334ccdc5a66e178",
+                    "EndpointID": "7cb87c99022961106021e5a35ad03a92267d6e4a5dcdcd4bd64effb5507ac515",
+                    "Gateway": "172.19.0.1",
+                    "IPAddress": "172.19.0.3",
+                    "MacAddress": "e6:30:50:82:d7:58",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "worker-processor",
+                        "6dd23341540b"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:e2530a0047e62953b9d0723c7017a3c69470f7f91bf0fb2126d2f41497b83ead",
+            "size": 1811,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

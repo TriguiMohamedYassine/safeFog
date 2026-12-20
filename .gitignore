@@ -1,0 +1,27 @@
+# Mosquitto credentials and runtime data
+**/mosquitto/config/passwords
+**/mosquitto/data/
+**/mosquitto/log/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Private keys
+*.pem
+*.key

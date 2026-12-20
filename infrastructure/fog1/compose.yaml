@@ -1,0 +1,22 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: fog1-mosquitto
+    restart: unless-stopped
+
+    ports:
+      - "1883:1883"
+
+    volumes:
+      # Mosquitto configuration and password file
+      - ./mosquitto/config:/mosquitto/config:ro
+
+      # Persistent MQTT data
+      - ./mosquitto/data:/mosquitto/data
+
+    networks:
+      - fog1-network
+
+networks:
+  fog1-network:
+    driver: bridge
